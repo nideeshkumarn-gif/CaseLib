@@ -1,0 +1,69 @@
+# Builds the CaseLib APK on every push to main and publishes it as the "latest" release,
+# so it can be downloaded straight to the phone:
+# https://github.com/nideeshkumarn-gif/CaseLib/releases/latest
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Sign with the same key as Android Studio when it has been saved as a secret,
+      # so new builds install over the existing app and keep its data.
+      - name: Signing key
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            mkdir -p ~/.android
+            echo "$KS" | base64 -d > ~/.android/debug.keystore
+            echo "Using the saved signing key"
+          else
+            echo "No saved signing key: GitHub's own debug key is used"
+          fi
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Name the APK
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          cp app/build/outputs/apk/debug/app-debug.apk "CaseLib-$VERSION.apk"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CaseLib-${{ env.VERSION }}
+          path: CaseLib-*.apk
+
+      - name: Publish as the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest CaseLib-*.apk \
+            --title "CaseLib ${VERSION} (latest build)" \
+            --notes "Built automatically from commit ${GITHUB_SHA::7}. Download the .apk below on your phone and open it to install." \
+            --latest
