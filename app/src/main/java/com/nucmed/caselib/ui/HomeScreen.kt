@@ -123,6 +123,7 @@ fun HomeScreen(
     val cases by vm.filtered.collectAsStateWithLifecycle()
     val counts by vm.counts.collectAsStateWithLifecycle()
     val total by vm.total.collectAsStateWithLifecycle()
+    val loadError by vm.loadError.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
     val category by vm.category.collectAsStateWithLifecycle()
     val tf by vm.timeFilter.collectAsStateWithLifecycle()
@@ -185,6 +186,41 @@ fun HomeScreen(
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 100.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            loadError?.let { err ->
+                item {
+                    // The library couldn't be opened: keep the app running and let the user send the details
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                "Your library couldn't be opened",
+                                fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            Text(
+                                "Your cases are safe on the phone. Please share this report so it can be fixed.",
+                                fontSize = 14.sp, color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            Text(
+                                err.lineSequence().take(3).joinToString("\n"),
+                                fontSize = 11.sp, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            Button(onClick = {
+                                val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(android.content.Intent.EXTRA_SUBJECT, "CaseLib library error")
+                                    putExtra(android.content.Intent.EXTRA_TEXT, err)
+                                }
+                                context.startActivity(android.content.Intent.createChooser(send, "Share report"))
+                            }) { Text("Share report") }
+                        }
+                    }
+                }
+            }
             if (selecting) item {
                 Surface(shape = RoundedCornerShape(16.dp), color = Fill, modifier = Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

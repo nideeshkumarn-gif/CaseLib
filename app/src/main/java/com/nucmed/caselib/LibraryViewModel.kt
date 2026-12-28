@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -37,8 +38,16 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     val timeFilter = MutableStateFlow(TimeFilter.ALL)
     val range = MutableStateFlow<Pair<Long, Long>?>(null)
 
+    /** Set when the library can't be read; shown on the home screen instead of closing the app. */
+    val loadError = MutableStateFlow<String?>(null)
+
     private val all: StateFlow<List<CaseWithImages>> =
-        dao.observeAll().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        dao.observeAll()
+            .catch { e ->
+                loadError.value = e.stackTraceToString()
+                emit(emptyList())
+            }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val total: StateFlow<Int> = all.map { it.size }
         .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
