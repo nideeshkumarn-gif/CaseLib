@@ -41,7 +41,7 @@ import java.util.Locale
 fun CategoryPill(c: Category) {
     Text(
         c.label,
-        fontSize = 11.sp,
+        fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold,
         color = c.color,
         modifier = Modifier

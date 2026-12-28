@@ -1,5 +1,6 @@
 package com.nucmed.caselib.ui
 
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.outlined.Tune
@@ -628,7 +629,7 @@ fun AnnotateScreen(
                     image?.let { fmtDate(it.studyDate) },
                     if (siblings.size > 1 && pos >= 0) "${pos + 1} of ${siblings.size}" else null
                 ).joinToString("  ·  ")
-                Text(sub, color = BarText, fontSize = 12.sp, maxLines = 1)
+                Text(sub, color = BarText, fontSize = 14.sp, maxLines = 1)
             }
             IconButton(onClick = { undo() }, enabled = history.isNotEmpty()) {
                 Icon(Icons.Outlined.Undo, "Undo", tint = if (history.isNotEmpty()) Color.White else Disabled)
@@ -912,7 +913,7 @@ fun AnnotateScreen(
             if (legacy) {
                 Text(
                     "Older annotations were cleared so you can edit freely. Tap Done to keep it this way.",
-                    color = Color.White, fontSize = 12.sp,
+                    color = Color.White, fontSize = 14.sp,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(12.dp)
@@ -1025,7 +1026,7 @@ fun AnnotateScreen(
                     targetState = hint,
                     transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) },
                     label = "hint"
-                ) { h -> Text(h, color = BarText, fontSize = 12.sp) }
+                ) { h -> Text(h, color = BarText, fontSize = 14.sp) }
                 val actions = mutableListOf<Pair<String, () -> Unit>>()
                 when (tool) {
                     Tool.MOVE -> if (selected in marks.indices) {
@@ -1042,10 +1043,10 @@ fun AnnotateScreen(
                     else -> if (marks.isNotEmpty()) actions += "Clear all" to { clearAll() }
                 }
                 actions.forEach { (label, action) ->
-                    Text("   ·   ", color = Disabled, fontSize = 12.sp)
+                    Text("   ·   ", color = Disabled, fontSize = 14.sp)
                     Text(
                         label, color = if (label == "Apply" || label == "Edit text") ToolTealSoft else Amber,
-                        fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.clickable { action() }
                     )
                 }
@@ -1147,16 +1148,19 @@ private fun ToolButton(icon: ImageVector, label: String, selected: Boolean, onCl
     val bg by animateColorAsState(if (selected) ToolTealSoft.copy(alpha = 0.18f) else Color.Transparent, tween(220), label = "toolBg")
     val tint by animateColorAsState(if (selected) ToolTealSoft else BarText, tween(220), label = "toolTint")
     val scale by animateFloatAsState(if (selected) 1.06f else 1f, spring(dampingRatio = 0.6f, stiffness = 500f), label = "toolScale")
-    Box(
+    // Icon with its name underneath, so every tool is clear at a glance
+    Column(
         Modifier
-            .size(44.dp)
+            .widthIn(min = 60.dp)
             .graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(16.dp))
             .background(bg)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(22.dp))
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+        Text(label, color = tint, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
     }
 }
 
@@ -1186,8 +1190,8 @@ private fun AdjustSlider(
 ) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
-            Text(format(value), color = BarText, fontSize = 12.sp)
+            Text(label, color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+            Text(format(value), color = BarText, fontSize = 14.sp)
         }
         Slider(
             value = value,
@@ -1213,7 +1217,7 @@ private fun AdjustChip(label: String, on: Boolean, onClick: () -> Unit) {
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp)
     ) {
-        Text(label, color = if (on) ToolTealSoft else Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(label, color = if (on) ToolTealSoft else Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -1244,7 +1248,7 @@ private fun TextEditorDialog(
                     supportingText = { Text("Press Enter for a new line") },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Text("Text colour", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("Text colour", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     PALETTE.forEach { argb ->
                         val chosen = argb == textColor
@@ -1258,7 +1262,7 @@ private fun TextEditorDialog(
                         )
                     }
                 }
-                Text("Box behind text", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("Box behind text", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     TEXT_BOXES.forEach { box ->
                         val chosen = box == bg
@@ -1277,7 +1281,7 @@ private fun TextEditorDialog(
                                 },
                             contentAlignment = Alignment.Center
                         ) {
-                            if (box == null) Text("None", fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                            if (box == null) Text("None", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

@@ -77,20 +77,30 @@ private fun AppNav() {
                 vm = vm,
                 onOpenCase = { nav.navigate("case/$it") },
                 onNewCase = { nav.navigate("edit?caseId=-1") },
-                onBackup = { nav.navigate("backup") }
+                onBackup = { nav.navigate("backup") },
+                // Quick add: photos first, then a short details form
+                onQuickPhotos = {
+                    vm.quickCase { id -> nav.navigate("camera/$id?label=Baseline&fresh=true") }
+                },
+                onQuickCreated = { id -> nav.navigate("edit?caseId=$id&fresh=true") }
             )
         }
         composable(
-            "edit?caseId={caseId}",
-            arguments = listOf(navArgument("caseId") { type = NavType.LongType; defaultValue = -1L })
+            "edit?caseId={caseId}&fresh={fresh}",
+            arguments = listOf(
+                navArgument("caseId") { type = NavType.LongType; defaultValue = -1L },
+                navArgument("fresh") { type = NavType.BoolType; defaultValue = false }
+            )
         ) { entry ->
             val id = entry.arguments?.getLong("caseId") ?: -1L
+            val fresh = entry.arguments?.getBoolean("fresh") ?: false
             EditCaseScreen(
                 vm = vm,
                 caseId = id,
+                fresh = fresh,
                 onBack = { nav.popBackStack() },
                 onSaved = { saved ->
-                    if (id > 0) nav.popBackStack()
+                    if (id > 0 && !fresh) nav.popBackStack()
                     else nav.navigate("case/$saved") { popUpTo("home") }
                 }
             )
@@ -125,8 +135,9 @@ private fun AppNav() {
             )
         }
         composable(
-            "camera/{caseId}?label={label}&date={date}&note={note}",
+            "camera/{caseId}?label={label}&date={date}&note={note}&fresh={fresh}",
             arguments = listOf(
+                navArgument("fresh") { type = NavType.BoolType; defaultValue = false },
                 navArgument("caseId") { type = NavType.LongType },
                 navArgument("label") { type = NavType.StringType; defaultValue = "Study" },
                 navArgument("date") { type = NavType.LongType; defaultValue = 0L },
@@ -141,7 +152,12 @@ private fun AppNav() {
                 label = a.getString("label") ?: "Study",
                 date = date,
                 note = a.getString("note") ?: "",
-                onDone = { nav.popBackStack() }
+                onDone = {
+                    val cid = a.getLong("caseId")
+                    // New case from photos: go on to the details form
+                    if (a.getBoolean("fresh")) nav.navigate("edit?caseId=$cid&fresh=true") { popUpTo("home") }
+                    else nav.popBackStack()
+                }
             )
         }
         composable(

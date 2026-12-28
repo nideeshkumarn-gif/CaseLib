@@ -192,7 +192,7 @@ fun CaseDetailScreen(
                     Text(
                         "${cur.studyLabel} · ${fmtDate(cur.studyDate)}",
                         color = Color.White,
-                        fontSize = 12.sp,
+                        fontSize = 14.sp,
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .padding(start = 16.dp, bottom = 30.dp)
@@ -203,7 +203,7 @@ fun CaseDetailScreen(
                 Text(
                     "${pager.currentPage + 1} / ${images.size}",
                     color = Color(0xFFC5CCD8),
-                    fontSize = 12.sp,
+                    fontSize = 14.sp,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(end = 16.dp, bottom = 30.dp)
@@ -264,12 +264,12 @@ fun CaseDetailScreen(
                     Text(e.patientLine(), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Navy)
                     Text(e.title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Teal)
                     val sub = listOf(e.modality, fmtDate(e.caseDate)).filter { it.isNotBlank() }.joinToString(" · ")
-                    Text(sub, fontSize = 13.sp, color = Muted)
+                    Text(sub, fontSize = 14.sp, color = Muted)
                 } else {
-                    Text(e.title, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Navy)
+                    Text(e.title.ifBlank { "Untitled case" }, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = Navy)
                     val sub = listOf(e.patientInfo, e.modality, fmtDate(e.caseDate)).filter { it.isNotBlank() }
                         .joinToString(" · ")
-                    Text(sub, fontSize = 13.sp, color = Muted)
+                    Text(sub, fontSize = 14.sp, color = Muted)
                 }
             }
 
@@ -285,7 +285,7 @@ fun CaseDetailScreen(
                 ) {
                     tags.forEach { t ->
                         Text(
-                            "#$t", fontSize = 12.sp, color = Ink,
+                            "#$t", fontSize = 14.sp, color = Ink,
                             modifier = Modifier
                                 .border(1.dp, Line, RoundedCornerShape(10.dp))
                                 .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -316,7 +316,7 @@ fun CaseDetailScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("${idx + 1}", fontWeight = FontWeight.SemiBold, color = Muted, fontSize = 13.sp)
+                                Text("${idx + 1}", fontWeight = FontWeight.SemiBold, color = Muted, fontSize = 14.sp)
                                 AsyncImage(
                                     model = File(img.path),
                                     contentDescription = img.studyLabel,
@@ -325,7 +325,7 @@ fun CaseDetailScreen(
                                 )
                                 Column(Modifier.weight(1f)) {
                                     Text(img.studyLabel, fontWeight = FontWeight.SemiBold, color = Navy, fontSize = 14.sp, maxLines = 1)
-                                    Text(fmtDate(img.studyDate), color = Muted, fontSize = 12.sp, maxLines = 1)
+                                    Text(fmtDate(img.studyDate), color = Muted, fontSize = 14.sp, maxLines = 1)
                                 }
                                 IconButton(onClick = { vm.moveImage(caseId, img.id, -1) }, enabled = idx > 0) {
                                     Icon(Icons.Outlined.KeyboardArrowUp, "Move up", tint = if (idx > 0) Navy else Line)
@@ -338,7 +338,7 @@ fun CaseDetailScreen(
                                 }
                             }
                         }
-                        Text("The presentation uses this order.", fontSize = 12.sp, color = Muted)
+                        Text("The presentation uses this order.", fontSize = 14.sp, color = Muted)
                     }
                   } else {
                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -390,7 +390,7 @@ fun CaseDetailScreen(
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("● = edited", fontSize = 11.sp, color = Muted, modifier = Modifier.weight(1f))
+                    Text("● = edited", fontSize = 13.sp, color = Muted, modifier = Modifier.weight(1f))
                     TextButton(onClick = { onAnnotate(images.first().id) }) {
                         Icon(Icons.Outlined.Edit, null, Modifier.size(16.dp))
                         Text("  Annotate all", fontWeight = FontWeight.SemiBold)
@@ -408,7 +408,7 @@ fun CaseDetailScreen(
             }
 
             if (groups.isEmpty()) {
-                Text("Add baseline and follow-up studies to see the timeline.", fontSize = 13.sp, color = Muted)
+                Text("Add baseline and follow-up studies to see the timeline.", fontSize = 14.sp, color = Muted)
             }
             Column {
                 groups.forEachIndexed { gi, g ->
@@ -440,9 +440,9 @@ fun CaseDetailScreen(
                             Text(g.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Navy)
                             Text(
                                 "${fmtDate(g.date)} · ${g.ids.size} image${if (g.ids.size == 1) "" else "s"}",
-                                fontSize = 12.sp, color = Muted
+                                fontSize = 14.sp, color = Muted
                             )
-                            if (g.note.isNotBlank()) Text(g.note, fontSize = 13.sp, color = Ink)
+                            if (g.note.isNotBlank()) Text(g.note, fontSize = 14.sp, color = Ink)
                         }
                     }
                 }
@@ -531,7 +531,7 @@ private fun AddStudyDialog(
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     STUDY_LABELS.forEach { s ->
-                        AssistChip(onClick = { label = s }, label = { Text(s, fontSize = 12.sp) })
+                        AssistChip(onClick = { label = s }, label = { Text(s, fontSize = 14.sp) })
                     }
                 }
                 OutlinedButton(onClick = { pickDate = true }, shape = RoundedCornerShape(12.dp)) {
@@ -634,7 +634,7 @@ fun ViewerScreen(vm: LibraryViewModel, imageId: Long, onEdit: (Long) -> Unit, on
                     Text(img.studyLabel, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Text(
                         listOf(fmtDate(img.studyDate), img.note).filter { it.isNotBlank() }.joinToString("  ·  "),
-                        color = Color(0xFFC5CCD8), fontSize = 12.sp
+                        color = Color(0xFFC5CCD8), fontSize = 14.sp
                     )
                 }
                 Button(

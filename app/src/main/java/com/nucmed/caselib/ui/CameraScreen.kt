@@ -258,7 +258,7 @@ private fun CameraContent(
                     Text(
                         if (monitorMode) "  Monitor mode on" else "  Monitor mode off",
                         color = if (monitorMode) ToolTealSoft else Chip,
-                        fontSize = 13.sp, fontWeight = FontWeight.SemiBold
+                        fontSize = 14.sp, fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -303,7 +303,7 @@ private fun CameraContent(
             }
             Text(
                 "Hold parallel to the screen · dim room lights · tap to focus",
-                color = Color.White, fontSize = 12.sp,
+                color = Color.White, fontSize = 14.sp,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = 10.dp)
@@ -312,7 +312,7 @@ private fun CameraContent(
             )
             Text(
                 "$label · ${fmtDate(date)}",
-                color = Amber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                color = Amber, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 10.dp)
@@ -364,7 +364,7 @@ private fun CameraContent(
         ) {
             Text(
                 if (count == 0) "" else "$count saved",
-                color = Chip, fontSize = 13.sp, modifier = Modifier.weight(1f)
+                color = Chip, fontSize = 14.sp, modifier = Modifier.weight(1f)
             )
             Box(
                 Modifier
@@ -412,8 +412,8 @@ private fun SettingButton(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(title, fontSize = 11.sp, color = Color(0xFFAEB7C4))
-            Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
+            Text(title, fontSize = 13.sp, color = Color(0xFFAEB7C4))
+            Text(value, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
         }
     }
 }

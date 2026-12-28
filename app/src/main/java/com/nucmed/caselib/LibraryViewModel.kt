@@ -112,6 +112,31 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     suspend fun getCase(id: Long): CaseEntity? = dao.getCase(id)
 
+    /** Quick add: makes an empty case now, so photos can be added first and details after. */
+    fun quickCase(uris: List<Uri> = emptyList(), onCreated: (Long) -> Unit) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val id = dao.insertCase(
+                CaseEntity(
+                    title = "", categories = Category.OTHERS.name, modality = "", patientInfo = "",
+                    description = "", tags = "", caseDate = now, createdAt = now
+                )
+            )
+            if (uris.isNotEmpty()) {
+                val files = withContext(Dispatchers.IO) { uris.mapNotNull { ImageStore.copyFromUri(getApplication(), it) } }
+                files.forEachIndexed { i, f ->
+                    dao.insertImage(
+                        ImageEntity(
+                            caseId = id, path = f.path, studyLabel = "Baseline", studyDate = now,
+                            addedAt = now + i, sortOrder = i + 1
+                        )
+                    )
+                }
+            }
+            onCreated(id)
+        }
+    }
+
     fun saveCase(c: CaseEntity, onDone: (Long) -> Unit) {
         viewModelScope.launch {
             val id = if (c.id == 0L) dao.insertCase(c) else {

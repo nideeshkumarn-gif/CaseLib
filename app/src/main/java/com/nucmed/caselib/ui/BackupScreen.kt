@@ -172,7 +172,7 @@ fun BackupScreen(vm: LibraryViewModel, onBack: () -> Unit) {
 
             Text(
                 "Tip: back up after each busy week. Images stay private inside the app until you share or back them up.",
-                fontSize = 12.sp, color = Muted, lineHeight = 17.sp
+                fontSize = 14.sp, color = Muted, lineHeight = 17.sp
             )
         }
     }
@@ -182,6 +182,6 @@ fun BackupScreen(vm: LibraryViewModel, onBack: () -> Unit) {
 private fun StatBlock(label: String, value: String) {
     Column {
         Text(value, color = OnNavy, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-        Text(label, color = SubOnNavy, fontSize = 12.sp)
+        Text(label, color = SubOnNavy, fontSize = 14.sp)
     }
 }

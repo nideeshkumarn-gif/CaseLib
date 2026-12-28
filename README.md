@@ -1,6 +1,6 @@
 # CaseLib — Nuclear Medicine Case Library (Android)
 
-Version 1.17 · Kotlin + Jetpack Compose · Android 8.0 (API 26) and above
+Version 1.18 · Kotlin + Jetpack Compose · Android 8.0 (API 26) and above
 
 ## What's in this version
 - **Library home**: search, folder tiles with counts (Follow-up, Special, Tumour board, Publication, Others), timeline filter (All / This month / This year / custom date range), cases grouped by month.
@@ -49,3 +49,10 @@ Adaptive icon: two stacked case cards with a scan "hotspot" on a teal-to-navy gr
 - **Arrange images:** on a case page tap **Arrange** next to "Images": move images up/down or delete them. The presentation uses exactly this order (also when 2 images share a slide).
 - **Text labels:** several lines (press Enter), choose text colour and an optional **box colour** behind the text. Tap an existing label with the **Text** tool (or select it with **Move** and tap **Edit text**) to change it.
 - **Adjust tool** (sliders icon): brightness, contrast, saturation, invert, grayscale and rotate. Everything is undoable and can be changed again later; the corrections are applied to the saved image used for sharing and the PPT.
+
+## Easier to use (v1.18)
+- **New case** button opens three big choices: **Take photos**, **Choose from gallery** or **Details first**. With photos, the case is created straight away and a short details form follows (patient name or diagnosis is enough).
+- **Bottom bar** on the home screen: **Library**, **Make PPT**, **Backup**, **Theme** — everything one tap away.
+- Annotation tools show their **names** under the icons.
+- Small text throughout the app is larger and easier to read.
+- If the app ever closes unexpectedly, the next start offers to **share a crash report**.

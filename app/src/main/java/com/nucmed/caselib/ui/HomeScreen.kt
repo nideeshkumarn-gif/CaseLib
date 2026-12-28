@@ -1,5 +1,14 @@
 package com.nucmed.caselib.ui
 
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBar
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.OutlinedButton
@@ -118,7 +127,9 @@ fun HomeScreen(
     vm: LibraryViewModel,
     onOpenCase: (Long) -> Unit,
     onNewCase: () -> Unit,
-    onBackup: () -> Unit
+    onBackup: () -> Unit,
+    onQuickPhotos: () -> Unit,
+    onQuickCreated: (Long) -> Unit
 ) {
     val cases by vm.filtered.collectAsStateWithLifecycle()
     val counts by vm.counts.collectAsStateWithLifecycle()
@@ -137,6 +148,10 @@ fun HomeScreen(
     var created by remember { mutableStateOf<File?>(null) }
     var showTheme by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
+    var showNew by remember { mutableStateOf(false) }
+    val galleryPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(30)) { uris ->
+        if (uris.isNotEmpty()) vm.quickCase(uris, onQuickCreated)
+    }
 
     fun endSelection() { selecting = false; selected = emptyList() }
     fun toggle(id: Long) {
@@ -146,6 +161,31 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = Bg,
+        bottomBar = {
+            // Everything important is one tap away
+            NavigationBar(containerColor = CardBg, tonalElevation = 0.dp) {
+                val itemColors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Teal, selectedTextColor = Teal, indicatorColor = TealLight,
+                    unselectedIconColor = Muted, unselectedTextColor = Muted
+                )
+                NavigationBarItem(
+                    selected = !selecting, onClick = { endSelection() },
+                    icon = { Icon(Icons.Outlined.Apps, null) }, label = { Text("Library") }, colors = itemColors
+                )
+                NavigationBarItem(
+                    selected = selecting, onClick = { selecting = true },
+                    icon = { Icon(Icons.Outlined.Slideshow, null) }, label = { Text("Make PPT") }, colors = itemColors
+                )
+                NavigationBarItem(
+                    selected = false, onClick = onBackup,
+                    icon = { Icon(Icons.Outlined.Backup, null) }, label = { Text("Backup") }, colors = itemColors
+                )
+                NavigationBarItem(
+                    selected = false, onClick = { showTheme = true },
+                    icon = { Icon(Icons.Outlined.Palette, null) }, label = { Text("Theme") }, colors = itemColors
+                )
+            }
+        },
         floatingActionButton = {
           AnimatedContent(
             targetState = selecting,
@@ -171,12 +211,14 @@ fun HomeScreen(
                     text = { Text("Make PPT (${selected.size})", fontWeight = FontWeight.SemiBold) }
                 )
             } else {
-                FloatingActionButton(
-                    onClick = onNewCase,
+                ExtendedFloatingActionButton(
+                    onClick = { showNew = true },
                     containerColor = Teal,
                     contentColor = Color.White,
-                    shape = RoundedCornerShape(20.dp)
-                ) { Icon(Icons.Filled.Add, contentDescription = "New case") }
+                    shape = RoundedCornerShape(20.dp),
+                    icon = { Icon(Icons.Filled.Add, null) },
+                    text = { Text("New case", fontWeight = FontWeight.SemiBold) }
+                )
             }
           }
         }
@@ -206,7 +248,7 @@ fun HomeScreen(
                             )
                             Text(
                                 err.lineSequence().take(3).joinToString("\n"),
-                                fontSize = 11.sp, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                                fontSize = 13.sp, maxLines = 4, overflow = TextOverflow.Ellipsis,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                             Button(onClick = {
@@ -227,7 +269,7 @@ fun HomeScreen(
                         IconButton(onClick = { endSelection() }) { Icon(Icons.Outlined.Close, "Cancel selection", tint = OnNavy) }
                         Column(Modifier.weight(1f)) {
                             Text("${selected.size} selected", color = OnNavy, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                            Text("Tap patients in the order you want them", color = SubOnNavy, fontSize = 12.sp)
+                            Text("Tap patients in the order you want them", color = SubOnNavy, fontSize = 14.sp)
                         }
                         TextButton(onClick = {
                             val ids = cases.map { it.item.id }
@@ -242,9 +284,6 @@ fun HomeScreen(
                         Text("NUCLEAR MEDICINE", style = LabelCaps)
                         Text("Case Library", style = MaterialTheme.typography.headlineMedium, color = Navy)
                     }
-                    HeaderButton(Icons.Outlined.Palette, "Change theme") { showTheme = true }
-                    Spacer(Modifier.width(8.dp))
-                    HeaderButton(Icons.Outlined.Backup, "Backup and restore", onBackup)
                 }
             }
             item {
@@ -360,6 +399,18 @@ fun HomeScreen(
 
     if (showTheme) ThemePicker(onDismiss = { showTheme = false })
 
+    if (showNew) {
+        NewCaseSheet(
+            onDismiss = { showNew = false },
+            onPhotos = { showNew = false; onQuickPhotos() },
+            onGallery = {
+                showNew = false
+                galleryPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            onDetails = { showNew = false; onNewCase() }
+        )
+    }
+
     if (showPpt) {
         PptDialogHost(
             count = selected.size,
@@ -437,7 +488,7 @@ private fun PptDialogHost(
                 SwitchRow("Show patient names", names) { names = it }
                 if (names) Text(
                     "Names will be visible to everyone the file is sent to.",
-                    fontSize = 12.sp, color = if (LocalPalette.current.isDark) Amber else Color(0xFF8F3A0B)
+                    fontSize = 14.sp, color = if (LocalPalette.current.isDark) Amber else Color(0xFF8F3A0B)
                 )
                 SwitchRow("Include notes & descriptions", notes) { notes = it }
                 Text("Images per slide", fontSize = 15.sp, color = Navy)
@@ -457,7 +508,7 @@ private fun PptDialogHost(
                 Text(
                     if (perSlide == 2) "Images are paired in the order arranged on each case page (1 beside 2, 3 beside 4 …)."
                     else "Each image gets its own full slide, in the order arranged on the case page.",
-                    fontSize = 12.sp, color = Muted
+                    fontSize = 14.sp, color = Muted
                 )
                 if (exporting) Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Teal)
@@ -511,7 +562,7 @@ private fun PptReady(file: File, onDone: () -> Unit) {
                             file.name, fontWeight = FontWeight.SemiBold, color = Navy, fontSize = 15.sp,
                             maxLines = 2, overflow = TextOverflow.Ellipsis
                         )
-                        Text(String.format(Locale.US, "%.1f MB", sizeMb), color = Muted, fontSize = 12.sp)
+                        Text(String.format(Locale.US, "%.1f MB", sizeMb), color = Muted, fontSize = 14.sp)
                     }
                 }
                 Button(
@@ -542,6 +593,45 @@ private fun PptReady(file: File, onDone: () -> Unit) {
         },
         confirmButton = { TextButton(onClick = onDone) { Text("Done") } }
     )
+}
+
+/** "New case": start with photos (camera or gallery) or with the details. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NewCaseSheet(onDismiss: () -> Unit, onPhotos: () -> Unit, onGallery: () -> Unit, onDetails: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = CardBg) {
+        Column(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text("New case", style = MaterialTheme.typography.titleLarge, color = Navy)
+            Text("Start with the images – you can add the patient details right after.", fontSize = 14.sp, color = Muted)
+            NewCaseOption(Icons.Outlined.PhotoCamera, "Take photos", "Capture the screen with the camera", onPhotos)
+            NewCaseOption(Icons.Outlined.PhotoLibrary, "Choose from gallery", "Pick one or more images", onGallery)
+            NewCaseOption(Icons.Outlined.Edit, "Details first", "Type the patient details, add images later", onDetails)
+        }
+    }
+}
+
+@Composable
+private fun NewCaseOption(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = Bg,
+        border = BorderStroke(1.dp, Line),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(48.dp).background(TealLight, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = Teal)
+            }
+            Column(Modifier.padding(start = 14.dp)) {
+                Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Navy)
+                Text(subtitle, fontSize = 14.sp, color = Muted)
+            }
+        }
+    }
 }
 
 @Composable
@@ -611,13 +701,13 @@ private fun ThemePicker(onDismiss: () -> Unit) {
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(t.label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Navy)
-                                Text(t.blurb, fontSize = 12.sp, color = Muted)
+                                Text(t.blurb, fontSize = 14.sp, color = Muted)
                             }
                             if (chosen) {
                                 Box(
                                     Modifier.size(24.dp).background(Teal, CircleShape),
                                     contentAlignment = Alignment.Center
-                                ) { Text("✓", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold) }
+                                ) { Text("✓", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
                             }
                         }
                     }
@@ -676,7 +766,7 @@ private fun CategoryTile(
             }
             Column {
                 Text("$count2", fontSize = 24.sp, fontWeight = FontWeight.SemiBold, color = fg)
-                Text(category?.label ?: "All cases", fontSize = 13.sp, color = sub)
+                Text(category?.label ?: "All cases", fontSize = 14.sp, color = sub)
             }
         }
     }
@@ -763,7 +853,7 @@ private fun CaseRow(
                 val hasName = e.patientName.isNotBlank()
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        if (hasName) e.patientLine() else e.title,
+                        if (hasName) e.patientLine() else e.title.ifBlank { "Untitled case" },
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Navy,
@@ -771,12 +861,12 @@ private fun CaseRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
-                    Text(fmtShort(e.caseDate), fontSize = 12.sp, color = Muted)
+                    Text(fmtShort(e.caseDate), fontSize = 14.sp, color = Muted)
                 }
                 val count = "${c.images.size} image${if (c.images.size == 1) "" else "s"}"
                 val sub = (if (hasName) listOf(e.title, e.modality, count) else listOf(e.modality, e.patientInfo, count))
                     .filter { it.isNotBlank() }.joinToString(" · ")
-                Text(sub, fontSize = 13.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(sub, fontSize = 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     e.categoryList().take(3).forEach { CategoryPill(it) }
                 }
@@ -791,7 +881,7 @@ private fun CaseRow(
                         Box(
                             Modifier.size(28.dp).background(Teal, CircleShape),
                             contentAlignment = Alignment.Center
-                        ) { Text("$order", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold) }
+                        ) { Text("$order", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
                     } else {
                         Icon(Icons.Outlined.RadioButtonUnchecked, "Not selected", tint = Muted, modifier = Modifier.size(28.dp))
                     }

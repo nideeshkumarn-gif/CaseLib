@@ -86,7 +86,7 @@ object TumourBoardExport {
             }
             DeckCase(
                 patient = if (includeNames) e.patientLine() else e.patientInfo.trim(),
-                diagnosis = e.title,
+                diagnosis = e.title.ifBlank { "Untitled case" },
                 modality = e.modality,
                 caseDate = fmt(e.caseDate),
                 folders = e.categoryList().joinToString(", ") { it.label },

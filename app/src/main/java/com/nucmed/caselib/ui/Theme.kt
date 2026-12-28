@@ -188,15 +188,15 @@ private val typography = Typography(
     titleSmall = base.titleSmall.inter(),
     bodyLarge = base.bodyLarge.inter().copy(letterSpacing = 0.sp),
     bodyMedium = base.bodyMedium.inter().copy(letterSpacing = 0.sp),
-    bodySmall = base.bodySmall.inter(),
+    bodySmall = base.bodySmall.inter().copy(fontSize = 14.sp, lineHeight = 20.sp),
     labelLarge = base.labelLarge.inter(),
     labelMedium = base.labelMedium.inter(),
-    labelSmall = base.labelSmall.inter()
+    labelSmall = base.labelSmall.inter().copy(fontSize = 12.sp)
 )
 
 val LabelCaps: TextStyle
     @Composable @ReadOnlyComposable
-    get() = TextStyle(fontFamily = Inter, fontSize = 12.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp, color = Muted)
+    get() = TextStyle(fontFamily = Inter, fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.6.sp, color = Muted)
 
 @Composable
 fun CaseLibTheme(content: @Composable () -> Unit) {

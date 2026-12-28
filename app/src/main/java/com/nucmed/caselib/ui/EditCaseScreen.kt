@@ -1,5 +1,12 @@
 package com.nucmed.caselib.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.horizontalScroll
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -63,9 +70,12 @@ private val MODALITIES = listOf(
 fun EditCaseScreen(
     vm: LibraryViewModel,
     caseId: Long,
+    fresh: Boolean = false,
     onBack: () -> Unit,
     onSaved: (Long) -> Unit
 ) {
+    // Images already attached (quick add shows them so the user knows they were saved)
+    val attached by remember(caseId) { vm.observeCase(caseId) }.collectAsStateWithLifecycle(initialValue = null)
     var existing by remember { mutableStateOf<CaseEntity?>(null) }
     var title by rememberSaveable { mutableStateOf("") }
     var modality by rememberSaveable { mutableStateOf("") }
@@ -91,7 +101,8 @@ fun EditCaseScreen(
     }
 
     fun save() {
-        if (title.isBlank()) { titleError = true; return }
+        // Either the patient name or the diagnosis is enough to save
+        if (title.isBlank() && patientName.isBlank()) { titleError = true; return }
         if (saving) return
         saving = true
         val catString = (if (cats.isEmpty()) setOf(Category.OTHERS) else cats)
@@ -120,7 +131,7 @@ fun EditCaseScreen(
         containerColor = Bg,
         topBar = {
             TopAppBar(
-                title = { Text(if (caseId > 0) "Edit case" else "New case") },
+                title = { Text(if (fresh) "Add details" else if (caseId > 0) "Edit case" else "New case") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
@@ -146,6 +157,22 @@ fun EditCaseScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            attached?.images?.takeIf { it.isNotEmpty() }?.let { imgs ->
+                Text("${imgs.size} image${if (imgs.size == 1) "" else "s"} added", fontSize = 14.sp, color = Muted)
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    imgs.forEach { img ->
+                        AsyncImage(
+                            model = java.io.File(img.path), contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)).background(Dark)
+                        )
+                    }
+                }
+            }
+
             OutlinedTextField(
                 value = patientName,
                 onValueChange = { patientName = it },
@@ -159,10 +186,10 @@ fun EditCaseScreen(
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it; titleError = false },
-                label = { Text("Case title / diagnosis *") },
+                label = { Text("Diagnosis / case title") },
                 placeholder = { Text("e.g. Ca lung — restaging") },
                 isError = titleError,
-                supportingText = if (titleError) { { Text("Please enter a title") } } else null,
+                supportingText = if (titleError) { { Text("Enter a patient name or a diagnosis") } } else null,
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 colors = fieldColors,
@@ -200,7 +227,7 @@ fun EditCaseScreen(
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 MODALITIES.forEach { m ->
-                    AssistChip(onClick = { modality = m }, label = { Text(m, fontSize = 12.sp) })
+                    AssistChip(onClick = { modality = m }, label = { Text(m, fontSize = 14.sp) })
                 }
             }
 
@@ -248,7 +275,7 @@ fun EditCaseScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = Fill, contentColor = OnNavy),
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).heightIn(min = 52.dp)
             ) {
-                Text(if (caseId > 0) "Save changes" else "Create case & add images", fontWeight = FontWeight.SemiBold)
+                Text(if (fresh) "Save case" else if (caseId > 0) "Save changes" else "Create case & add images", fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -270,5 +297,5 @@ fun EditCaseScreen(
 
 @Composable
 private fun Section(text: String) {
-    Text(text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Muted)
+    Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Muted)
 }
