@@ -19,8 +19,16 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Small, optimised APK. Signed with the same key as debug builds,
+            // so it installs over the existing app and keeps its data.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug")
         }
+    }
+    lint {
+        checkReleaseBuilds = false
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

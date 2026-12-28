@@ -1,4 +1,4 @@
-# Builds the CaseLib APK on every push to main and publishes it as the "latest" release,
+# Builds the optimised CaseLib APK on every push to main and publishes it as the "latest" release,
 # so it can be downloaded straight to the phone:
 # https://github.com/nideeshkumarn-gif/CaseLib/releases/latest
 name: Build APK
@@ -45,12 +45,12 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Name the APK
         run: |
           VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          cp app/build/outputs/apk/debug/app-debug.apk "CaseLib-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "CaseLib-$VERSION.apk"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
