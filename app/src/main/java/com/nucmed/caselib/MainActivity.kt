@@ -45,7 +45,10 @@ class MainActivity : ComponentActivity() {
                 else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            CaseLibTheme { AppNav() }
+            CaseLibTheme {
+                AppNav()
+                CrashReportDialog()
+            }
         }
     }
 }

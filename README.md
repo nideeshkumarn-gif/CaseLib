@@ -1,6 +1,6 @@
 # CaseLib — Nuclear Medicine Case Library (Android)
 
-Version 1.16 · Kotlin + Jetpack Compose · Android 8.0 (API 26) and above
+Version 1.17 · Kotlin + Jetpack Compose · Android 8.0 (API 26) and above
 
 ## What's in this version
 - **Library home**: search, folder tiles with counts (Follow-up, Special, Tumour board, Publication, Others), timeline filter (All / This month / This year / custom date range), cases grouped by month.
