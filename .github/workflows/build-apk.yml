@@ -28,19 +28,24 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # Sign with the same key as Android Studio when it has been saved as a secret,
-      # so new builds install over the existing app and keep its data.
+      # Sign with the developer's own Android Studio key (saved as a secret), and refuse to
+      # publish if it is missing or not the expected key: a different key would make the
+      # APK impossible to install over the existing app.
       - name: Signing key
         env:
           KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+          EXPECTED: "8D:4C:04:20:37:44:9C:09:C4:54:05:A7:90:21:0B:01:E1:8B:B9:7A:81:F4:73:C2:70:D4:E3:DF:E4:EF:BB:43"
         run: |
-          if [ -n "$KS" ]; then
-            mkdir -p ~/.android
-            echo "$KS" | base64 -d > ~/.android/debug.keystore
-            echo "Using the saved signing key"
-          else
-            echo "No saved signing key: GitHub's own debug key is used"
+          if [ -z "$KS" ]; then echo "::error::Secret DEBUG_KEYSTORE_B64 is missing"; exit 1; fi
+          printf '%s' "$KS" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/caselib.keystore"
+          FP=$(keytool -list -v -keystore "$RUNNER_TEMP/caselib.keystore" -storepass android -alias androiddebugkey \
+               | grep -m1 'SHA256:' | awk '{print $2}')
+          echo "Key fingerprint: $FP"
+          if [ "$FP" != "$EXPECTED" ]; then
+            echo "::error::The saved key is not the Android Studio key that signed the installed app"
+            exit 1
           fi
+          echo "CASELIB_KEYSTORE=$RUNNER_TEMP/caselib.keystore" >> "$GITHUB_ENV"
 
       - name: Build
         run: |

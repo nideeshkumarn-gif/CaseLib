@@ -17,14 +17,32 @@ android {
         versionName = "1.18"
     }
 
+    // One signing key for every build: the developer's Android Studio debug key.
+    // GitHub builds pass the same key file via CASELIB_KEYSTORE, so APKs from either
+    // place install over each other and keep the app's data.
+    signingConfigs {
+        create("shared") {
+            storeFile = file(
+                System.getenv("CASELIB_KEYSTORE")
+                    ?: "${System.getProperty("user.home")}/.android/debug.keystore"
+            )
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("shared")
+        }
         release {
             // Small, optimised APK. Signed with the same key as debug builds,
             // so it installs over the existing app and keeps its data.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("shared")
         }
     }
     lint {
