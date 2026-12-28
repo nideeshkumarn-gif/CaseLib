@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two stacked case cards; the front card shows a scan "hotspot" and label lines -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.84"
+        android:scaleY="0.84"
+        android:translateY="1">
+        <group
+            android:pivotX="54"
+            android:pivotY="54"
+            android:rotation="-12">
+            <path
+                android:fillColor="#FFFFFF"
+                android:fillAlpha="0.28"
+                android:pathData="M40,30 h28 a7,7 0 0 1 7,7 v32 a7,7 0 0 1 -7,7 h-28 a7,7 0 0 1 -7,-7 v-32 a7,7 0 0 1 7,-7 z" />
+        </group>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M38,33 h28 a7,7 0 0 1 7,7 v32 a7,7 0 0 1 -7,7 h-28 a7,7 0 0 1 -7,-7 v-32 a7,7 0 0 1 7,-7 z" />
+        <path
+            android:fillColor="#F2B233"
+            android:fillAlpha="0.30"
+            android:pathData="M52,40 a11,11 0 1 1 -0.01,0 z" />
+        <path
+            android:fillColor="#F2B233"
+            android:pathData="M52,45 a6,6 0 1 1 -0.01,0 z" />
+        <path
+            android:fillColor="#0F7A78"
+            android:pathData="M39.5,65 h25 a1.5,1.5 0 0 1 0,3 h-25 a1.5,1.5 0 0 1 0,-3 z" />
+        <path
+            android:fillColor="#9FB8C4"
+            android:pathData="M39.5,70.5 h15 a1.5,1.5 0 0 1 0,3 h-15 a1.5,1.5 0 0 1 0,-3 z" />
+    </group>
+</vector>
