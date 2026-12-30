@@ -172,7 +172,7 @@ fun CaseDetailScreen(
                     Text("No images yet", color = Color(0xFFC5CCD8))
                     Button(
                         onClick = { showAdd = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = Teal),
+                        colors = ButtonDefaults.buttonColors(containerColor = Fill, contentColor = OnNavy),
                         shape = RoundedCornerShape(12.dp)
                     ) { Text("Add first study") }
                 }
@@ -640,7 +640,7 @@ fun ViewerScreen(vm: LibraryViewModel, imageId: Long, onEdit: (Long) -> Unit, on
                 Button(
                     onClick = { onEdit(img.id) },
                     shape = RoundedCornerShape(20.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Teal)
+                    colors = ButtonDefaults.buttonColors(containerColor = Fill, contentColor = OnNavy)
                 ) {
                     Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp))
                     Text("  Edit", fontWeight = FontWeight.SemiBold)

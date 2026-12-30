@@ -13,8 +13,8 @@ android {
         applicationId = "com.nucmed.caselib"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.19"
+        versionCode = 20
+        versionName = "1.20"
     }
 
     // One signing key for every build: the developer's Android Studio debug key.

@@ -42,60 +42,60 @@ enum class AppTheme(val label: String, val blurb: String, val palette: AppPalett
         "Sunshine", "Warm cream with sunny orange",
         AppPalette(
             bg = Color(0xFFFFF7EC), card = Color(0xFFFFFFFF), navy = Color(0xFF3A2A1A),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFFFE3C8), teal = Color(0xFFD35F12),
+            onNavy = Color(0xFF7A3A0C), subOnNavy = Color(0xFFA0603A), teal = Color(0xFFD35F12),
             tealLight = Color(0xFFFFE6D2), tealSoft = Color(0xFFFFB27A), line = Color(0xFFF2E3D2),
             muted = Color(0xFF7A6553), ink = Color(0xFF3F3125), isDark = false,
-            fill = Color(0xFFD35F12)
+            fill = Color(0xFFFFE0C2)
         )
     ),
     CORAL(
         "Coral", "Soft blush pink with coral",
         AppPalette(
             bg = Color(0xFFFFF3F3), card = Color(0xFFFFFFFF), navy = Color(0xFF3B1F25),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFFFD6DC), teal = Color(0xFFD6435A),
+            onNavy = Color(0xFF85243A), subOnNavy = Color(0xFFA65566), teal = Color(0xFFD6435A),
             tealLight = Color(0xFFFFE0E5), tealSoft = Color(0xFFFFA3B0), line = Color(0xFFF4DDE0),
             muted = Color(0xFF7D5F64), ink = Color(0xFF40292E), isDark = false,
-            fill = Color(0xFFD6435A)
+            fill = Color(0xFFFFD9DF)
         )
     ),
     MINT(
         "Mint", "Fresh, cheerful mint green",
         AppPalette(
             bg = Color(0xFFEFFAF4), card = Color(0xFFFFFFFF), navy = Color(0xFF163A2C),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC8EEDC), teal = Color(0xFF1A8F62),
+            onNavy = Color(0xFF145C40), subOnNavy = Color(0xFF3F7D63), teal = Color(0xFF1A8F62),
             tealLight = Color(0xFFD3F2E3), tealSoft = Color(0xFF86D9B4), line = Color(0xFFD8EDE2),
             muted = Color(0xFF587366), ink = Color(0xFF22392F), isDark = false,
-            fill = Color(0xFF1A8F62)
+            fill = Color(0xFFCDEFDD)
         )
     ),
     LAVENDER(
         "Lavender", "Gentle lilac with purple",
         AppPalette(
             bg = Color(0xFFF7F3FD), card = Color(0xFFFFFFFF), navy = Color(0xFF2A2140),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFE0D6F7), teal = Color(0xFF7649CC),
+            onNavy = Color(0xFF4B2C8C), subOnNavy = Color(0xFF7660A8), teal = Color(0xFF7649CC),
             tealLight = Color(0xFFECE4FC), tealSoft = Color(0xFFC2ACF5), line = Color(0xFFE6DFF5),
             muted = Color(0xFF6C6385), ink = Color(0xFF302845), isDark = false,
-            fill = Color(0xFF7649CC)
+            fill = Color(0xFFE4DAFB)
         )
     ),
     OCEAN(
         "Ocean", "Bright aqua and sky blue",
         AppPalette(
             bg = Color(0xFFEEF8FC), card = Color(0xFFFFFFFF), navy = Color(0xFF10324A),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC6E8F7), teal = Color(0xFF0A7FB8),
+            onNavy = Color(0xFF0C4F73), subOnNavy = Color(0xFF3F7491), teal = Color(0xFF0A7FB8),
             tealLight = Color(0xFFD6EEFA), tealSoft = Color(0xFF8ED0F0), line = Color(0xFFD7EAF4),
             muted = Color(0xFF557082), ink = Color(0xFF1E3545), isDark = false,
-            fill = Color(0xFF0A7FB8)
+            fill = Color(0xFFCFEAF8)
         )
     ),
     STARRY(
         "Starry night", "Cosy dark purple with warm gold",
         AppPalette(
             bg = Color(0xFF1B1727), card = Color(0xFF262037), navy = Color(0xFFF3EFFA),
-            onNavy = Color(0xFF1B1727), subOnNavy = Color(0xFF5E5675), teal = Color(0xFFF2A93B),
+            onNavy = Color(0xFFFFE3B0), subOnNavy = Color(0xFFC9B8DE), teal = Color(0xFFF2A93B),
             tealLight = Color(0xFF3A2F2A), tealSoft = Color(0xFFFFD08A), line = Color(0xFF362E4B),
             muted = Color(0xFFAAA2C0), ink = Color(0xFFDDD7EB), isDark = true,
-            fill = Color(0xFFF2A93B)
+            fill = Color(0xFF4A3B5E)
         )
     );
 
@@ -136,9 +136,9 @@ val Line: Color @Composable @ReadOnlyComposable get() = LocalPalette.current.lin
 val Muted: Color @Composable @ReadOnlyComposable get() = LocalPalette.current.muted
 val Ink: Color @Composable @ReadOnlyComposable get() = LocalPalette.current.ink
 
-/** Accent that reads well on a strong (Navy) fill in every theme. */
+/** Accent that reads well on the soft Fill colour in every theme. */
 val AccentOnNavy: Color @Composable @ReadOnlyComposable get() =
-    if (LocalPalette.current.isDark) LocalPalette.current.teal else LocalPalette.current.tealSoft
+    LocalPalette.current.teal
 
 // Fixed colours for the dark image tools (camera, annotation, viewer) – same in every theme
 val Dark = Color(0xFF0A0F17)

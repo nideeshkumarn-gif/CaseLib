@@ -213,8 +213,8 @@ fun HomeScreen(
             } else {
                 ExtendedFloatingActionButton(
                     onClick = { showNew = true },
-                    containerColor = Teal,
-                    contentColor = Color.White,
+                    containerColor = Fill,
+                    contentColor = OnNavy,
                     shape = RoundedCornerShape(20.dp),
                     icon = { Icon(Icons.Filled.Add, null) },
                     text = { Text("New case", fontWeight = FontWeight.SemiBold) }

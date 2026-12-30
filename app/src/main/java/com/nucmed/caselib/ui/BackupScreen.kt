@@ -134,7 +134,7 @@ fun BackupScreen(vm: LibraryViewModel, onBack: () -> Unit) {
                         },
                         enabled = !busy,
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Teal),
+                        colors = ButtonDefaults.buttonColors(containerColor = Fill, contentColor = OnNavy),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)
                     ) {
                         Icon(Icons.Outlined.CloudUpload, null, Modifier.size(18.dp))
