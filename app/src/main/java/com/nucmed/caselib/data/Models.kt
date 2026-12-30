@@ -11,11 +11,11 @@ import androidx.room.Relation
 
 /** Case folders. A case can belong to several at once (e.g. Follow-up + Tumour board). */
 enum class Category(val label: String, val color: Color, val container: Color) {
-    FOLLOW_UP("Follow-up", Color(0xFF1D4E89), Color(0xFFE4EDF7)),
-    SPECIAL("Special", Color(0xFF4A2FA3), Color(0xFFEEE9FB)),
-    TUMOUR_BOARD("Tumour board", Color(0xFF8F3A0B), Color(0xFFFDEEE4)),
-    PUBLICATION("Publication", Color(0xFF17603A), Color(0xFFE3F2EA)),
-    OTHERS("Others", Color(0xFF3F4A5A), Color(0xFFE9ECF1));
+    FOLLOW_UP("Follow-up", Color(0xFF1570C2), Color(0xFFE1F0FD)),
+    SPECIAL("Special", Color(0xFF7A43D0), Color(0xFFF1E8FD)),
+    TUMOUR_BOARD("Tumour board", Color(0xFFC8530F), Color(0xFFFFEBDD)),
+    PUBLICATION("Publication", Color(0xFF16875A), Color(0xFFDDF5EA)),
+    OTHERS("Others", Color(0xFFC23A6E), Color(0xFFFDE6EF));
 
     companion object {
         fun from(name: String): Category = entries.firstOrNull { it.name == name.trim() } ?: OTHERS

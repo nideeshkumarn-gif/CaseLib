@@ -38,66 +38,69 @@ data class AppPalette(
 )
 
 enum class AppTheme(val label: String, val blurb: String, val palette: AppPalette) {
-    CLINICAL(
-        "Clinical", "Crisp white with deep teal",
+    SUNSHINE(
+        "Sunshine", "Warm cream with sunny orange",
         AppPalette(
-            bg = Color(0xFFF5F6F8), card = Color(0xFFFFFFFF), navy = Color(0xFF0F1B2D),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC5CCD8), teal = Color(0xFF0B6E6E),
-            tealLight = Color(0xFFDDF1F0), tealSoft = Color(0xFF7FD6D2), line = Color(0xFFE2E6EC),
-            muted = Color(0xFF5B6576), ink = Color(0xFF2D3748), isDark = false
+            bg = Color(0xFFFFF7EC), card = Color(0xFFFFFFFF), navy = Color(0xFF3A2A1A),
+            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFFFE3C8), teal = Color(0xFFD35F12),
+            tealLight = Color(0xFFFFE6D2), tealSoft = Color(0xFFFFB27A), line = Color(0xFFF2E3D2),
+            muted = Color(0xFF7A6553), ink = Color(0xFF3F3125), isDark = false,
+            fill = Color(0xFFD35F12)
         )
     ),
-    PEARL(
-        "Pearl", "Soft cool white with indigo",
+    CORAL(
+        "Coral", "Soft blush pink with coral",
         AppPalette(
-            bg = Color(0xFFF7F8FA), card = Color(0xFFFFFFFF), navy = Color(0xFF1E2433),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC3C8D4), teal = Color(0xFF4652C4),
-            tealLight = Color(0xFFE9EBFB), tealSoft = Color(0xFFB3B9F3), line = Color(0xFFE6E8EE),
-            muted = Color(0xFF646B7A), ink = Color(0xFF2E3440), isDark = false,
-            fill = Color(0xFF4652C4)
+            bg = Color(0xFFFFF3F3), card = Color(0xFFFFFFFF), navy = Color(0xFF3B1F25),
+            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFFFD6DC), teal = Color(0xFFD6435A),
+            tealLight = Color(0xFFFFE0E5), tealSoft = Color(0xFFFFA3B0), line = Color(0xFFF4DDE0),
+            muted = Color(0xFF7D5F64), ink = Color(0xFF40292E), isDark = false,
+            fill = Color(0xFFD6435A)
         )
     ),
-    SAGE(
-        "Sage", "Fresh light green, calm and natural",
+    MINT(
+        "Mint", "Fresh, cheerful mint green",
         AppPalette(
-            bg = Color(0xFFF3F6F2), card = Color(0xFFFFFFFF), navy = Color(0xFF1F2D27),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFBFCDC5), teal = Color(0xFF2F6B4F),
-            tealLight = Color(0xFFE1EEE6), tealSoft = Color(0xFF9CC9B0), line = Color(0xFFDFE7E1),
-            muted = Color(0xFF5E6B64), ink = Color(0xFF2A332E), isDark = false,
-            fill = Color(0xFF2F6B4F)
+            bg = Color(0xFFEFFAF4), card = Color(0xFFFFFFFF), navy = Color(0xFF163A2C),
+            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC8EEDC), teal = Color(0xFF1A8F62),
+            tealLight = Color(0xFFD3F2E3), tealSoft = Color(0xFF86D9B4), line = Color(0xFFD8EDE2),
+            muted = Color(0xFF587366), ink = Color(0xFF22392F), isDark = false,
+            fill = Color(0xFF1A8F62)
         )
     ),
-    SKY(
-        "Sky", "Airy light blue, clean and bright",
+    LAVENDER(
+        "Lavender", "Gentle lilac with purple",
         AppPalette(
-            bg = Color(0xFFF2F7FB), card = Color(0xFFFFFFFF), navy = Color(0xFF12263A),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFBCD0E3), teal = Color(0xFF1F6FB2),
-            tealLight = Color(0xFFDFEEFA), tealSoft = Color(0xFF9CC8EE), line = Color(0xFFDCE7F1),
-            muted = Color(0xFF5B6B7C), ink = Color(0xFF26323F), isDark = false,
-            fill = Color(0xFF1F6FB2)
+            bg = Color(0xFFF7F3FD), card = Color(0xFFFFFFFF), navy = Color(0xFF2A2140),
+            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFE0D6F7), teal = Color(0xFF7649CC),
+            tealLight = Color(0xFFECE4FC), tealSoft = Color(0xFFC2ACF5), line = Color(0xFFE6DFF5),
+            muted = Color(0xFF6C6385), ink = Color(0xFF302845), isDark = false,
+            fill = Color(0xFF7649CC)
         )
     ),
-    MIDNIGHT(
-        "Midnight", "Calm dark theme for the reporting room",
+    OCEAN(
+        "Ocean", "Bright aqua and sky blue",
         AppPalette(
-            bg = Color(0xFF0D131A), card = Color(0xFF161F29), navy = Color(0xFFE7ECF2),
-            onNavy = Color(0xFF0D131A), subOnNavy = Color(0xFF4A5768), teal = Color(0xFF26968F),
-            tealLight = Color(0xFF15373A), tealSoft = Color(0xFF7FD6D2), line = Color(0xFF263241),
-            muted = Color(0xFF94A1B2), ink = Color(0xFFC9D2DD), isDark = true
+            bg = Color(0xFFEEF8FC), card = Color(0xFFFFFFFF), navy = Color(0xFF10324A),
+            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFC6E8F7), teal = Color(0xFF0A7FB8),
+            tealLight = Color(0xFFD6EEFA), tealSoft = Color(0xFF8ED0F0), line = Color(0xFFD7EAF4),
+            muted = Color(0xFF557082), ink = Color(0xFF1E3545), isDark = false,
+            fill = Color(0xFF0A7FB8)
         )
     ),
-    OXFORD(
-        "Oxford", "Warm ivory with Oxford blue",
+    STARRY(
+        "Starry night", "Cosy dark purple with warm gold",
         AppPalette(
-            bg = Color(0xFFF4F1EA), card = Color(0xFFFFFDF8), navy = Color(0xFF14213D),
-            onNavy = Color(0xFFFFFFFF), subOnNavy = Color(0xFFB8C1D3), teal = Color(0xFF2B4C7E),
-            tealLight = Color(0xFFE2E8F2), tealSoft = Color(0xFFA9BEDF), line = Color(0xFFE4DDCF),
-            muted = Color(0xFF6B6558), ink = Color(0xFF2E2A24), isDark = false
+            bg = Color(0xFF1B1727), card = Color(0xFF262037), navy = Color(0xFFF3EFFA),
+            onNavy = Color(0xFF1B1727), subOnNavy = Color(0xFF5E5675), teal = Color(0xFFF2A93B),
+            tealLight = Color(0xFF3A2F2A), tealSoft = Color(0xFFFFD08A), line = Color(0xFF362E4B),
+            muted = Color(0xFFAAA2C0), ink = Color(0xFFDDD7EB), isDark = true,
+            fill = Color(0xFFF2A93B)
         )
     );
 
     companion object {
-        fun from(name: String?) = entries.firstOrNull { it.name == name } ?: CLINICAL
+        fun from(name: String?) = entries.firstOrNull { it.name == name } ?: SUNSHINE
     }
 }
 
@@ -105,7 +108,7 @@ enum class AppTheme(val label: String, val blurb: String, val palette: AppPalett
 object ThemeStore {
     private const val PREFS = "caselib_prefs"
     private const val KEY = "theme"
-    var current by mutableStateOf(AppTheme.CLINICAL)
+    var current by mutableStateOf(AppTheme.SUNSHINE)
         private set
 
     fun load(context: Context) {
@@ -118,7 +121,7 @@ object ThemeStore {
     }
 }
 
-val LocalPalette = staticCompositionLocalOf { AppTheme.CLINICAL.palette }
+val LocalPalette = staticCompositionLocalOf { AppTheme.SUNSHINE.palette }
 
 val Bg: Color @Composable @ReadOnlyComposable get() = LocalPalette.current.bg
 val CardBg: Color @Composable @ReadOnlyComposable get() = LocalPalette.current.card
@@ -144,7 +147,7 @@ val ToolTeal = Color(0xFF0B6E6E)
 val ToolTealSoft = Color(0xFF7FD6D2)
 
 private fun schemeFor(p: AppPalette) = if (p.isDark) darkColorScheme(
-    primary = p.teal, onPrimary = Color.White,
+    primary = p.teal, onPrimary = p.onNavy,
     primaryContainer = p.tealLight, onPrimaryContainer = p.tealSoft,
     secondary = p.navy, onSecondary = p.onNavy,
     secondaryContainer = p.navy, onSecondaryContainer = p.onNavy,
